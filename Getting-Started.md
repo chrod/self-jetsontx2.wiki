@@ -32,7 +32,7 @@ You can build the Self container from source, or pull the latest image from the 
 #### Pull Self image from docker hub
 The Docker images for Self are currently approx 6.7GB and should take 10 minutes to download.
 
-    docker pull openhorizon/aarch64-self-tx2:edge
+    docker pull openhorizon/cogwerx-aarch64-tx2-self:edge
 
 
 #### Configure Self for IBM Watson
@@ -47,7 +47,7 @@ Configure your instance of Self with your IBM Cloud credentials, by adding them 
 The Self container needs to access your video camera, so you'll have to run it in privileged mode.  You'll also need to expose port 9443 to the host (TX2) to use the webpage UI.  To simplify access to your config files, create a local directory and run the container with a local volume mount from that dir.
 
     cd /tmp/intu
-    docker run -it --rm --privileged -p 9443:9443 -v $PWD:/configs openhorizon-aarch64-tx2-self:edge /bin/bash -c "ln -s -f /configs/bootstrap.json bin/linux/etc/shared/; ln -s -f /configs/default.json bin/linux/etc/shared/; ln -s -f /configs/alsa.conf /usr/share/alsa/; bin/linux/run_self.sh"
+    docker run -it --rm --privileged -p 9443:9443 -v $PWD:/configs openhorizon/cogwerx-aarch64-tx2-self:edge /bin/bash -c "ln -s -f /configs/bootstrap.json bin/linux/etc/shared/; ln -s -f /configs/default.json bin/linux/etc/shared/; ln -s -f /configs/alsa.conf /usr/share/alsa/; bin/linux/run_self.sh"
 
 When Self starts, it will verbally greet you.  You can browse to http://localhost:9443/www/dashboard#/ to see the Self dashboard.  
 (substitute your TX2's IP address in place of "localhost" to visit the UI from another computer on LAN)
@@ -74,7 +74,7 @@ optionally, to reduce container image size use experimental docker [--squash](ht
 
 If you are going to compile Self, run the container first and then build Self within the container, using the build script for linux:
  
-    docker run -it --privileged -p 9443:9443 openhorizon/aarch64-tx2-self:<version> /bin/bash
+    docker run -it --privileged -p 9443:9443 openhorizon/cogwerx-aarch64-tx2-self:<version> /bin/bash
     ./scripts/build_linux.sh
 
 Then copy in your IBM Watson service credentials obtained from BlueMix into the config file: ./bin/linux/etc/shared/bootstrap.json, and save the file in place.
