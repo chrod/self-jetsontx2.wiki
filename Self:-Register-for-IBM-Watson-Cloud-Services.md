@@ -17,12 +17,14 @@ Self requires the following cloud services for verbal user interaction:
 
 **Optional Services**
 The following services are optional, for weather queries, visual recognition, etc:
-* [Weather Company Data](https://console.bluemix.net/catalog/services/weather-company-data)	
-* [Natural Language Classifier](https://console.bluemix.net/catalog/services/natural-language-classifier)	
-* [Natural Language Understanding](https://console.bluemix.net/catalog/services/natural-language-understanding)
+* [Weather Company Data](https://console.bluemix.net/catalog/services/weather-company-data)*	
+* [Natural Language Classifier](https://console.bluemix.net/catalog/services/natural-language-classifier)*
+* [Natural Language Understanding](https://console.bluemix.net/catalog/services/natural-language-understanding)*
 * [Language Translator](https://console.bluemix.net/catalog/services/language-translator)
 * [Visual Recognition](https://console.bluemix.net/catalog/services/visual-recognition)
 * [Personality Insights](https://console.bluemix.net/catalog/services/personality-insights)
+
+*Highly recommend enabling
 
 To obtain username and password credentials for Self, click on a service's name and select "View Credentials".  An example of a set of creds for the Conversation service:
 
