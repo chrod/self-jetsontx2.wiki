@@ -1,5 +1,10 @@
 ## Getting Started with Intu on the TX2
-![Intu-avatar](https://avatars0.githubusercontent.com/u/23140100?s=200&v=4)
+Intu's "Self" is an AI Middleware, designed to connect cognitive workloads into an application.  Self "embodies" procedural routines, deep learning processes, and logic to enable multi-modal decision making and interaction at the edge.
+For more information about Watson-Intu's Self project, see the [Watson-Intu](https://github.com/watson-intu) project repos on github.
+
+<img src="https://avatars0.githubusercontent.com/u/23140100?s=200&v=4" width="150">
+
+This wiki and code repo enable Intu's Self on an NVIDIA Jetson TX2 GPU device, and leverage cloud services as well as edge services.  Self runs in Docker, and can be configured with IBM Watson cloud and edge support.
 
 For general information on the NVIDIA Jetson TX2 and device setup steps, see [Jetson TX2 intro and setup]()
 
@@ -20,7 +25,8 @@ Self can connect to a number of cloud services, and relies on these for interact
 See [[Registering for IBM Watson Cloud Services|Self:-Register-for-IBM-Watson-Cloud-Services]].  Save these service credentials, to be added in the configuration step below.
 
 
-### To run Self on your Jetson TX2, you'll need to build or pull the latest docker image
+### Get Self
+To run Self on your Jetson TX2, you'll need to build or pull the latest docker image
 You can build the Self container from source, or pull the latest image from the public docker repo (below).
 
 #### Pull Self image from docker hub
