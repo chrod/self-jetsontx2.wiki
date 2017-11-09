@@ -82,17 +82,17 @@ Then copy in your IBM Watson service credentials obtained from BlueMix into the 
 
 ### Troubleshooting
 
-* Browsing to http://localhost:9443/www/dashboard#/ doesn't work on the TX2
+#### Browsing to http://localhost:9443/www/dashboard#/ doesn't work on the TX2
  
-  Make sure that port 9443 is exposed in running the Self docker container image (with -p 9443).
+Make sure that port 9443 is exposed in running the Self docker container image (with -p 9443).
 
-* Camera doesn't work (camera image is a blank or black area)
+#### Camera doesn't work (camera image is a blank or black area)
  
-  In testing, we have found that 720p webcams work best with Self.  We're working to enable the onboard Jetson camera, as well as 1080p cameras and inexpensive PS3 Eye cams.
+In testing, we have found that 720p webcams work best with Self.  We're working to enable the onboard Jetson camera, as well as 1080p cameras and inexpensive PS3 Eye cams.
 
-* Sound doesn't work, and errors "couldn't play a *.wav file" are seen in the console
+#### Sound doesn't work, and errors "couldn't play a *.wav file" are seen in the console
  
-  It's likely that Self can't find the USB sound card.  Check the alsa config file to see if your sound card is listed correctly.  
+It's likely that Self can't find the USB sound card.  Check the alsa config file to see if your sound card is listed correctly.  
     
     arecord -l     # look for "card #: Device [USB Sound Device]"  That's your card number.
     vim /usr/share/alsa/alsa.conf   # in lines 68 & 69, replace the card number with yours found above
