@@ -34,7 +34,7 @@ You can build the Self container from source, or pull the latest image from the 
 Configure your instance of Self with your IBM Cloud credentials, by adding them to a bootstrap.json config file.  Any services you don't wish to configure may be left blank (as-is).  With your favorite text editor, edit and save them in the section "m_ServiceConfigs":
     
     mkdir -p /tmp/intu    # or any directory from which you wish to run Self
-    curl [](bootstrap.json) 
+    curl -o /tmp/tmp/test/bootstrap.json https://raw.githubusercontent.com/chrod/self/edge/etc/shared/bootstrap.json
     vim /tmp/intu/bootstrap.json
 
 
@@ -45,6 +45,7 @@ The Self container needs to access your video camera, so you'll have to run it i
     docker run -it --rm --privileged -p 9443:9443 -v $PWD:/configs openhorizon-aarch64-tx2-self:edge /bin/bash -c "ln -s -f /configs/bootstrap.json bin/linux/etc/shared/; ln -s -f /configs/default.json bin/linux/etc/shared/; ln -s -f /configs/alsa.conf /usr/share/alsa/; bin/linux/run_self.sh"
 
 When Self starts, it should verbally greet you.  You can browse to http://localhost:9443/www/dashboard#/ to see the Self dashboard.  (substitute your TX2's IP address in place of "localhost" to visit the UI from another computer on LAN)
+
 
 #### To Build Self in Docker from source
 Clone this Self repo:
