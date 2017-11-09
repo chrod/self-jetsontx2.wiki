@@ -41,7 +41,8 @@ Configure your instance of Self with your IBM Cloud credentials, by adding them 
     mkdir -p /tmp/intu    # or any directory from which you wish to run Self
     curl -o /tmp/tmp/test/bootstrap.json https://raw.githubusercontent.com/chrod/self/edge/etc/shared/bootstrap.json
     vim /tmp/intu/bootstrap.json
-
+    (paste in your service credentials and save bootstrap.json)
+    
 
 #### Run the Self docker container
 The Self container needs to access your video camera, so you'll have to run it in privileged mode.  You'll also need to expose port 9443 to the host (TX2) to use the webpage UI.  To simplify access to your config files, create a local directory and run the container with a local volume mount from that dir.
