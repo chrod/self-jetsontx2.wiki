@@ -12,7 +12,7 @@ For general information on the NVIDIA Jetson TX2 and device setup steps, see [Je
 - USB sound card, such as [Sabrent USB S/C](https://www.sabrent.com/product/AU-MMSA/usb-external-stereo-3d-sound-adapter-black/) and analog mic, headphones or speaker.  This [August MS315](https://smile.amazon.com/gp/product/B017DHB9AW/ref=oh_aui_search_detailpage?ie=UTF8&psc=1) works well and is cheap.
 - USB hub (recommended, for your many USB devices) plugged into the USB 3.0 port (USB micro port)
 
-![NVIDIA Jetson TX1 devkit](http://images.nvidia.com/content/tegra/embedded-systems/images/jetson-tx1-devkit.jpg)    +   <img src="https://assets.logitech.com/assets/55372/webcam-c270-gallery.png" width="120">   +  <img src="https://images-na.ssl-images-amazon.com/images/I/71yMKM1VW2L._SL1500_.jpg" width="120">   +   <img src="https://www.sabrent.com/uploads/AU-MMSA-Main.jpg" width="120">
+<img src="http://images.nvidia.com/content/tegra/embedded-systems/images/jetson-tx1-devkit.jpg" width="200">   +   <img src="https://assets.logitech.com/assets/55372/webcam-c270-gallery.png" width="120">   +  <img src="https://images-na.ssl-images-amazon.com/images/I/71yMKM1VW2L._SL1500_.jpg" width="120">   +   <img src="https://www.sabrent.com/uploads/AU-MMSA-Main.jpg" width="120">
 
 ### Register for IBM Watson Cloud services (free)
 Self can connect to a number of cloud services, and relies on these for interaction, using speech processing and conversational API's.  Visit the [IBM Cloud Catalog](https://console.bluemix.net/catalog/), create an IBM ID, and log in to register your services.
