@@ -2,9 +2,8 @@ Self can connect to a number of cloud services, and relies on these for interact
 
 [Create](https://developer.ibm.com/sso/bmregistration?lang=en_US&ca=dw-_-apiconnect-_-1-_-course) or [Log In](https://www-947.ibm.com/account/userservices/jsp/login.jsp?persistPage=true&page=/FIM2/sps/auth%3FFedName%3DIBM_WWW2_SAML20_EXTERNAL%26FedId%3Duuid701ae4b7-0145-1247-9531-cc6b0728b53f&PD-REFERER=https://developer.ibm.com/sso/bmregistration%3Flang%3Den_US%26ca%3Ddw-_-apiconnect-_-1-_-course&error=) to your IBM Cloud account using your IBM ID.
 
-
-
-In all cases, you can register each service on a free or "lite" plan without service charges, to explore Self.
+In all cases, you can register each service on a free or "lite" plan without service charges, to explore Self. 
+To create each service, visit the [IBM Watson Cloud Catalog](https://console.bluemix.net/catalog), find the service you wish to enable (or use the links below), assign the service a unique name, and click "Create".  
 
 **Required Services**
 Self requires the following cloud services for verbal user interaction:
@@ -26,14 +25,14 @@ The following services are optional, for weather queries, visual recognition, et
 Once created, your service list will look similar to this:
 
 
-To create credentials for each service, visit the [IBM Watson Cloud Catalog](https://console.bluemix.net/catalog), find the service you wish to enable, assign the service a unique name, and click "Create".  
-
-Once the service is created, copy its credentials for reference in configuring Self.  An example of a set of creds for the Conversation service:
+To obtain username and password credentials for Self, click on a service's name and select "View Credentials".  An example of a set of creds for the Conversation service:
 
     {
       "url": "https://gateway.watsonplatform.net/conversation/api",
       "username": "xx1xx1xxx-1x1x-1x1x-1x1x-1x1x1xx1x1",
       "password": "xxxxxxxxxx"
     }
+
+Copy username and password values for each service, and retain them for configuring Self.
 
 After you've created all your services and obtained credentials, return to Self setup [Getting Started](https://github.com/chrod/self-jetsontx2/wiki/Getting-Started) wiki page to configure and run.
