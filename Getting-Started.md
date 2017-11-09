@@ -26,11 +26,12 @@ Save these service credentials, to be added in the configuration step below.
 You can build the Self container from source, or pull the latest image from the public docker repo (below).
 
 #### Pull Self image from docker hub
+The Docker images for Self are currently approx 6.7GB and should take 10 minutes to download.
 
     docker pull openhorizon/aarch64-self-tx2:edge
 
 
-### Configure Self for IBM Watson
+#### Configure Self for IBM Watson
 Configure your instance of Self with your IBM Cloud credentials, by adding them to a bootstrap.json config file.  Any services you don't wish to configure may be left blank (as-is).  With your favorite text editor, edit and save them in the section "m_ServiceConfigs":
     
     mkdir -p /tmp/intu    # or any directory from which you wish to run Self
@@ -38,7 +39,7 @@ Configure your instance of Self with your IBM Cloud credentials, by adding them 
     vim /tmp/intu/bootstrap.json
 
 
-### Run the Self docker container
+#### Run the Self docker container
 The Self container needs to access your video camera, so you'll have to run it in privileged mode.  You'll also need to expose port 9443 to the host (TX2) to use the webpage UI.  To simplify access to your config files, create a local directory and run the container with a local volume mount from that dir.
 
     cd /tmp/intu
@@ -47,7 +48,7 @@ The Self container needs to access your video camera, so you'll have to run it i
 When Self starts, it should verbally greet you.  You can browse to http://localhost:9443/www/dashboard#/ to see the Self dashboard.  (substitute your TX2's IP address in place of "localhost" to visit the UI from another computer on LAN)
 
 
-#### To Build Self in Docker from source
+### To Build Self in Docker from source
 Clone this Self repo:
 
     git clone https://github.com/chrod/self-jetsontx2.git
@@ -71,7 +72,7 @@ If you are going to compile Self, run the container first and then build Self wi
 
 Then copy in your IBM Watson service credentials obtained from BlueMix into the config file: ./bin/linux/etc/shared/bootstrap.json, and save the file in place.
 
-Run Self
+#### Run Self
 
     ./bin/linux/run_self.sh
 
