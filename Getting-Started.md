@@ -92,7 +92,9 @@ Make sure that port 9443 is exposed in running the Self docker container image (
 
 #### Camera doesn't work (camera image is a blank or black area)
  
-In testing, we have found that 720p webcams work best with Self.  We're working to enable the onboard Jetson camera, as well as 1080p cameras and inexpensive PS3 Eye cams.
+In testing, we have found that 720p webcams work best with Self.  We're working to enable the onboard Jetson camera, as well as high-res 1080p cameras and inexpensive PS3 Eye cams.
+
+If using a webcam, check to see if your camera is showing up as /dev/video1.  If so, try setting the value for "m_CameraDevice" to 1 in bootstrap.json, and re-run self.
 
 #### Sound doesn't work, and errors "couldn't play a *.wav file" are seen in the console
  
