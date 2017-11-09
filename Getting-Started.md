@@ -1,0 +1,89 @@
+## Getting Started with Intu on the TX2
+
+For general information on the NVIDIA Jetson TX2 and device setup steps, see [Jetson TX2 intro and setup]()
+
+### Set up your hardware:
+- Jetson TX2, with network connection (WiFi or Ethernet)
+- Monitor (HDMI recommended)
+- Storage: >10GB (SSD recommended, see setup steps above)
+- Keyboard, Mouse
+- Webcam such as one of these: [Logitech C720](https://www.logitech.com/en-us/product/hd-webcam-c270)
+- USB sound card, such as [Sabrent USB S/C](https://www.sabrent.com/product/AU-MMSA/usb-external-stereo-3d-sound-adapter-black/) and analog mic, headphones or speaker.  This [August MS315](https://smile.amazon.com/gp/product/B017DHB9AW/ref=oh_aui_search_detailpage?ie=UTF8&psc=1) works well and is cheap.
+- USB hub (recommended, for your many USB devices) plugged into the USB 3.0 port (USB micro port)
+
+### Register for IBM Watson Cloud services (free)
+Self can connect to a number of cloud services, and relies on these for interaction, using speech processing and conversational API's.  Visit the [IBM Cloud Catalog](https://console.bluemix.net/catalog/), create an IBM ID, and log in to register your services.
+
+REQUIRED: Register for credentials for the following services
+
+OPTIONAL: These services are optional for Self
+
+Save these service credentials, to be added in the configuration step below.
+
+
+
+### To run Self on your Jetson TX2, you'll need to build or pull the latest docker image
+You can build the Self container from source, or pull the latest image from the public docker repo (below).
+
+#### Pull Self image from docker hub
+
+    docker pull openhorizon/aarch64-self-tx2:edge
+
+
+### Configure Self for IBM Watson
+Configure your instance of Self with your IBM Cloud credentials, by adding them to a bootstrap.json config file.  Any services you don't wish to configure may be left blank (as-is).  With your favorite text editor, edit and save them in the section "m_ServiceConfigs":
+    
+    mkdir -p /tmp/intu    # or any directory from which you wish to run Self
+    curl [](bootstrap.json) 
+    vim /tmp/intu/bootstrap.json
+
+
+### Run the Self docker container
+The Self container needs to access your video camera, so you'll have to run it in privileged mode.  You'll also need to expose port 9443 to the host (TX2) to use the webpage UI.  To simplify access to your config files, create a local directory and run the container with a local volume mount from that dir.
+
+    cd /tmp/intu
+    docker run -it --rm --privileged -p 9443:9443 -v $PWD:/configs openhorizon-aarch64-tx2-self:edge /bin/bash -c "ln -s -f /configs/bootstrap.json bin/linux/etc/shared/; ln -s -f /configs/default.json bin/linux/etc/shared/; ln -s -f /configs/alsa.conf /usr/share/alsa/; bin/linux/run_self.sh"
+
+When Self starts, it should verbally greet you.  You can browse to http://localhost:9443/www/dashboard#/ to see the Self dashboard.  (substitute your TX2's IP address in place of "localhost" to visit the UI from another computer on LAN)
+
+#### To Build Self in Docker from source
+Clone this Self repo:
+
+    git clone https://github.com/chrod/self-jetsontx2.git
+
+Build Self docker container image, with "edge" plugins:
+
+    cd self-jetsontx2
+    docker build -f Dockerfile.edge -t openhorizon/cogwerx-aarch64-tx2-self:edge .
+
+OR to build the "dev" version, with extras such as vim, jq:
+
+    cd dev
+    docker build -f Dockerfile.dev -t openhorizon/cogwerx-aarch64-tx2-self:dev .
+
+optionally, to reduce container image size use experimental docker [--squash](https://github.com/docker/docker-ce/blob/master/components/cli/docs/reference/commandline/build.md) flag while building.
+
+If you are going to compile Self, run the container first and then build Self within the container, using the build script for linux:
+ 
+    docker run -it --privileged -p 9443:9443 openhorizon/aarch64-tx2-self:<version> /bin/bash
+    ./scripts/build_linux.sh
+
+Then copy in your IBM Watson service credentials obtained from BlueMix into the config file: ./bin/linux/etc/shared/bootstrap.json, and save the file in place.
+
+Run Self
+
+    ./bin/linux/run_self.sh
+
+### Troubleshooting
+
+* Browsing to http://localhost:9443/www/dashboard#/ doesn't work on the TX2
+  Make sure that port 9443 is exposed in running the Self docker container image (with -p 9443).
+
+* Camera doesn't work (camera image is a blank or black area)
+  In testing, we have found that 720p webcams work best with Self.  We're working to enable the onboard Jetson camera, as well as 1080p cameras and inexpensive PS3 Eye cams.
+
+* Sound doesn't work, and errors "couldn't play a *.wav file" are seen in the console
+  It's likely that Self can't find the USB sound card.  Check the alsa config file to see if your sound card is listed correctly.  
+    
+    arecord -l     # look for "card #: Device [USB Sound Device]"  That's your card number.
+    vim /usr/share/alsa/alsa.conf   # in lines 68 & 69, replace the card number with yours found above
