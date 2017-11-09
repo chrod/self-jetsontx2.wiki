@@ -34,4 +34,4 @@ To obtain username and password credentials for Self, click on a service's name 
 
 Copy username and password values for each service, and retain them for configuring Self.
 
-After you've created all your services and obtained credentials, return to Self setup [Getting Started](https://github.com/chrod/self-jetsontx2/wiki/Getting-Started) wiki page to configure and run.
+After you've created all your services and obtained credentials, return to Self setup [[Getting Started|Getting-Started]] wiki page to configure and run.
