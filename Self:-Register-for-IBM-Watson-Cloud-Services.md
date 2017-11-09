@@ -5,6 +5,8 @@ Self can connect to a number of cloud services, and relies on these for interact
 In all cases, you can register each service on a free or "lite" plan without service charges, to explore Self. 
 To create each service, visit the [IBM Watson Cloud Catalog](https://console.bluemix.net/catalog), find the service you wish to enable (or use the links below), assign the service a unique name, and click "Create".  
 
+![watson-services-list](https://www.ibm.com/developerworks/library/cc-watson-chatbot-conversation-nlu/image006.png)
+
 **Required Services**
 Self requires the following cloud services for verbal user interaction:
 * [Conversation](https://console.bluemix.net/catalog/services/conversation)
@@ -21,9 +23,6 @@ The following services are optional, for weather queries, visual recognition, et
 * [Language Translator](https://console.bluemix.net/catalog/services/language-translator)
 * [Visual Recognition](https://console.bluemix.net/catalog/services/visual-recognition)
 * [Personality Insights](https://console.bluemix.net/catalog/services/personality-insights)
-
-Once created, your service list will look similar to this:
-
 
 To obtain username and password credentials for Self, click on a service's name and select "View Credentials".  An example of a set of creds for the Conversation service:
 
