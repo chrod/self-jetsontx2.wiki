@@ -102,9 +102,12 @@ It's likely that Self can't find the USB sound card.  Check the alsa config file
     
     arecord -l     
 
-look for "card #: Device [USB Sound Device]"  That's your card number.  If it's something other than 2, you can change your alsa config file and run self with your custom card number.
+Look for "card #: Device [USB Sound Device]".  That's your card number.  If your card number is something other than 2, you can change your alsa config file and run Self with your custom card number.
 
     curl -o /tmp/intu/alsa.conf https://raw.githubusercontent.com/chrod/self-jetsontx2/master/alsa.conf
-    vim /tmp/intu/bootstrap.json
-    vim /tmp/intu/alsa.conf   # in lines 68 & 69, replace the card number with yours found above
+    vim /tmp/intu/alsa.conf
+
+In lines 68 & 69, replace the card number with yours found above, and save the file. 
+Now run Self with your new alsa.conf file.
+
     docker run -it --rm --privileged -p 9443:9443 -v /tmp/intu:/configs openhorizon/cogwerx-aarch64-tx2-self:edge /bin/bash -c "ln -s -f /configs/bootstrap.json bin/linux/etc/shared/; ln -s -f /configs/alsa.conf /usr/share/alsa/alsa.conf; bin/linux/run_self.sh"
