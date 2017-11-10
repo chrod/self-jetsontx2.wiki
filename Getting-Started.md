@@ -30,7 +30,7 @@ To run Self on your Jetson TX2, you'll need to build or pull the latest docker i
 You can build the Self container from source, or pull the latest image from the public docker repo (below).
 
 #### Pull Self image from docker hub
-The Docker images for Self are currently approx 6.7GB and should take 10 minutes to download.
+The Docker images for Self are currently approx 1.7GB and take approx 15 minutes to download from docker.hub, even with >=100MB connection.
 
     docker pull openhorizon/cogwerx-aarch64-tx2-self:edge
 
