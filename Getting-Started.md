@@ -100,7 +100,10 @@ If using a webcam, check to see if your camera is showing up as /dev/video1.  If
  
 It's likely that Self can't find the USB sound card.  Check the alsa config file to see if your sound card is listed correctly.  
     
-    arecord -l     # look for "card #: Device [USB Sound Device]"  That's your card number.  If it's something other than 2, you can change your alsa config file and run self with your custom card number.
+    arecord -l     
+
+look for "card #: Device [USB Sound Device]"  That's your card number.  If it's something other than 2, you can change your alsa config file and run self with your custom card number.
+
     curl -o /tmp/intu/alsa.conf https://raw.githubusercontent.com/chrod/self-jetsontx2/master/alsa.conf
     vim /tmp/intu/bootstrap.json
     vim /tmp/intu/alsa.conf   # in lines 68 & 69, replace the card number with yours found above
