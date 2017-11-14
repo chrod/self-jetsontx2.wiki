@@ -80,7 +80,7 @@ If you are going to compile Self, run the container first and then build Self wi
 
 Then copy in your IBM Watson service credentials obtained from BlueMix into the config file: ./bin/linux/etc/shared/bootstrap.json, and save the file in place.
 
-#### Run Self
+#### Run Self from within your dev container
 
     ./bin/linux/run_self.sh
 
